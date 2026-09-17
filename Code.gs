@@ -1,26 +1,26 @@
 function myFunction() {
 
  //結果記載用の配列を宣言
- var values = [];
+ const values = [];
  
  
  //条件に当てはまる全スレッドを取得
- var threads = GmailApp.search("label:〇〇");
+ const threads = GmailApp.search("label:〇〇");
  
  //各スレッド情報を取得
  threads.forEach(function(thread){
   
    //スレッド内の全メッセージを取得
-   var messages = thread.getMessages();
+   const messages = thread.getMessages();
   
    //各メッセージ情報を取得    
    messages.forEach(function(message){
     
-     var getTime = message.getDate();
+     const getTime = message.getDate();
     
-     var from = message.getFrom();
+     const from = message.getFrom();
 
-     var subject = message.getSubject();
+     const subject = message.getSubject();
      
      values.push([getTime,from,subject]);
   
@@ -29,8 +29,8 @@ function myFunction() {
  });
  
  //スプレッドシートに結果を記載
- var ss = SpreadsheetApp.getActiveSpreadsheet();
- var sheet = ss.getActiveSheet();
+ const ss = SpreadsheetApp.getActiveSpreadsheet();
+ const sheet = ss.getActiveSheet();
  sheet.getRange(2,1,values.length,values[0].length).setValues(values);
  
 }
